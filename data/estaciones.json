@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-20 19:15",
+ "actualizado": "2026-12-20 19:38",
  "reporte_dmh": {
   "url": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-actualizacion-20-12-2026/",
   "fecha": "2026-12-20"
@@ -12,6 +12,64 @@
  ],
  "licencia": "CC BY 4.0",
  "estaciones": [
+  {
+   "id": 6,
+   "slug": "bahia-negra",
+   "nombre": "Bahía Negra",
+   "siaguapy": "https://siaguapy.mades.gov.py/historico-datos/6/bahia-negra",
+   "umbrales": {
+    "alerta": 5,
+    "critico": 5.5,
+    "desastre": 6.5
+   },
+   "codigo_dmh": "2000086033",
+   "dmh": "https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086033",
+   "max_m": 6.95,
+   "max_fecha": "1982-06-13",
+   "min_m": -1.32,
+   "min_fecha": "1971-09-26",
+   "ultima_fecha": "2026-12-20",
+   "nivel": 4.4,
+   "cambio_dia_cm": 5,
+   "cambio_7d_cm": 34,
+   "estado": "normal",
+   "desde": "2021-12-20",
+   "dias": 1257,
+   "estado_mades": "normal",
+   "lat": -20.227,
+   "lon": -58.3,
+   "estado_fecha": "2026-12-20",
+   "estado_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-actualizacion-20-12-2026/"
+  },
+  {
+   "id": 5,
+   "slug": "fuerte-olimpo",
+   "nombre": "Fuerte Olimpo",
+   "siaguapy": "https://siaguapy.mades.gov.py/historico-datos/5/fuerte-olimpo",
+   "umbrales": {
+    "alerta": null,
+    "critico": null,
+    "desastre": null
+   },
+   "codigo_dmh": "2000086010",
+   "dmh": "https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086010",
+   "max_m": 9.6,
+   "max_fecha": "1988-06-09",
+   "min_m": -1.58,
+   "min_fecha": "1971-10-26",
+   "ultima_fecha": "2026-12-20",
+   "nivel": 6.72,
+   "cambio_dia_cm": 12,
+   "cambio_7d_cm": 68,
+   "estado": "advertencia",
+   "desde": "2021-12-20",
+   "dias": 1794,
+   "estado_mades": "normal",
+   "lat": -21.0375,
+   "lon": -57.87083333,
+   "estado_fecha": "2026-12-20",
+   "estado_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-actualizacion-20-12-2026/"
+  },
   {
    "id": 4,
    "slug": "isla-margarita",
@@ -40,60 +98,6 @@
    "estado_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-actualizacion-20-12-2026/",
    "lat": -21.6246151,
    "lon": -57.9727067
-  },
-  {
-   "id": 6,
-   "slug": "bahia-negra",
-   "nombre": "Bahía Negra",
-   "siaguapy": "https://siaguapy.mades.gov.py/historico-datos/6/bahia-negra",
-   "umbrales": {
-    "alerta": 5,
-    "critico": 5.5,
-    "desastre": 6.5
-   },
-   "codigo_dmh": "2000086033",
-   "dmh": "https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086033",
-   "max_m": 6.95,
-   "max_fecha": "1982-06-13",
-   "min_m": -1.32,
-   "min_fecha": "1971-09-26",
-   "ultima_fecha": "2026-12-20",
-   "nivel": 4.4,
-   "cambio_dia_cm": 5,
-   "cambio_7d_cm": 34,
-   "estado": "sin clasificar",
-   "desde": "2021-12-20",
-   "dias": 1257,
-   "estado_mades": "normal",
-   "lat": -20.227,
-   "lon": -58.3
-  },
-  {
-   "id": 5,
-   "slug": "fuerte-olimpo",
-   "nombre": "Fuerte Olimpo",
-   "siaguapy": "https://siaguapy.mades.gov.py/historico-datos/5/fuerte-olimpo",
-   "umbrales": {
-    "alerta": null,
-    "critico": null,
-    "desastre": null
-   },
-   "codigo_dmh": "2000086010",
-   "dmh": "https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086010",
-   "max_m": 9.6,
-   "max_fecha": "1988-06-09",
-   "min_m": -1.58,
-   "min_fecha": "1971-10-26",
-   "ultima_fecha": "2026-12-20",
-   "nivel": 6.72,
-   "cambio_dia_cm": 12,
-   "cambio_7d_cm": 68,
-   "estado": "sin clasificar",
-   "desde": "2021-12-20",
-   "dias": 1794,
-   "estado_mades": "normal",
-   "lat": -21.0375,
-   "lon": -57.87083333
   },
   {
    "id": 7,
@@ -158,6 +162,33 @@
    "lon": -57.43
   },
   {
+   "id": 10,
+   "slug": "puerto-antequera",
+   "nombre": "Puerto Antequera",
+   "siaguapy": "https://siaguapy.mades.gov.py/historico-datos/10/puerto-antequera",
+   "umbrales": {
+    "alerta": null,
+    "critico": null,
+    "desastre": null
+   },
+   "codigo_dmh": "2000086184",
+   "dmh": "https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086184",
+   "max_m": 8.45,
+   "max_fecha": "2026-12-20",
+   "min_m": -0.49,
+   "min_fecha": "2024-10-31",
+   "ultima_fecha": "2026-12-20",
+   "nivel": 8.45,
+   "cambio_dia_cm": 24,
+   "cambio_7d_cm": 147,
+   "estado": "sin clasificar",
+   "desde": "2021-12-20",
+   "dias": 1749,
+   "estado_mades": "normal",
+   "lat": -24.1,
+   "lon": -57.17
+  },
+  {
    "id": 9,
    "slug": "rosario",
    "nombre": "Rosario",
@@ -185,33 +216,6 @@
    "estado_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-actualizacion-20-12-2026/",
    "lat": -24.427809,
    "lon": -57.165856
-  },
-  {
-   "id": 10,
-   "slug": "puerto-antequera",
-   "nombre": "Puerto Antequera",
-   "siaguapy": "https://siaguapy.mades.gov.py/historico-datos/10/puerto-antequera",
-   "umbrales": {
-    "alerta": null,
-    "critico": null,
-    "desastre": null
-   },
-   "codigo_dmh": "2000086184",
-   "dmh": "https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086184",
-   "max_m": 8.45,
-   "max_fecha": "2026-12-20",
-   "min_m": -0.49,
-   "min_fecha": "2024-10-31",
-   "ultima_fecha": "2026-12-20",
-   "nivel": 8.45,
-   "cambio_dia_cm": 24,
-   "cambio_7d_cm": 147,
-   "estado": "sin clasificar",
-   "desde": "2021-12-20",
-   "dias": 1749,
-   "estado_mades": "normal",
-   "lat": -24.1,
-   "lon": -57.17
   },
   {
    "id": 12,
@@ -245,35 +249,6 @@
    "lon": -57.514
   },
   {
-   "id": 11,
-   "slug": "villeta",
-   "nombre": "Villeta",
-   "siaguapy": "https://siaguapy.mades.gov.py/historico-datos/11/villeta",
-   "umbrales": {
-    "alerta": 5.5,
-    "critico": 7.5,
-    "desastre": 8
-   },
-   "codigo_dmh": "2000086211",
-   "dmh": "https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086211",
-   "max_m": 8.94,
-   "max_fecha": "1983-05-30",
-   "min_m": -1.21,
-   "min_fecha": "2024-11-01",
-   "ultima_fecha": "2026-12-20",
-   "nivel": 8.15,
-   "cambio_dia_cm": 19,
-   "cambio_7d_cm": 141,
-   "estado": "desastre",
-   "desde": "2021-12-20",
-   "dias": 1826,
-   "estado_mades": "desastre",
-   "estado_fecha": "2026-12-20",
-   "estado_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-actualizacion-20-12-2026/",
-   "lat": -25.506747,
-   "lon": -57.575242
-  },
-  {
    "id": 13,
    "slug": "ita-enramada",
    "nombre": "Itá Enramada",
@@ -301,31 +276,33 @@
    "lon": -57.64
   },
   {
-   "id": 14,
-   "slug": "humaita",
-   "nombre": "Humaitá",
-   "siaguapy": "https://siaguapy.mades.gov.py/historico-datos/14/humaita",
+   "id": 11,
+   "slug": "villeta",
+   "nombre": "Villeta",
+   "siaguapy": "https://siaguapy.mades.gov.py/historico-datos/11/villeta",
    "umbrales": {
-    "alerta": null,
-    "critico": null,
-    "desastre": null
+    "alerta": 5.5,
+    "critico": 7.5,
+    "desastre": 8
    },
-   "codigo_dmh": "2000086252",
-   "dmh": "https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086252",
-   "max_m": 7.74,
-   "max_fecha": "2019-06-07",
-   "min_m": -0.25,
-   "min_fecha": "2021-10-02",
+   "codigo_dmh": "2000086211",
+   "dmh": "https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086211",
+   "max_m": 8.94,
+   "max_fecha": "1983-05-30",
+   "min_m": -1.21,
+   "min_fecha": "2024-11-01",
    "ultima_fecha": "2026-12-20",
-   "nivel": 7.55,
-   "cambio_dia_cm": 30,
-   "cambio_7d_cm": 150,
-   "estado": "sin clasificar",
+   "nivel": 8.15,
+   "cambio_dia_cm": 19,
+   "cambio_7d_cm": 141,
+   "estado": "desastre",
    "desde": "2021-12-20",
-   "dias": 1822,
-   "estado_mades": "normal",
-   "lat": -27.07,
-   "lon": -58.50222
+   "dias": 1826,
+   "estado_mades": "desastre",
+   "estado_fecha": "2026-12-20",
+   "estado_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-actualizacion-20-12-2026/",
+   "lat": -25.506747,
+   "lon": -57.575242
   },
   {
    "id": 15,
@@ -384,6 +361,33 @@
    "estado_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-actualizacion-20-12-2026/",
    "lat": -26.881,
    "lon": -58.318
+  },
+  {
+   "id": 14,
+   "slug": "humaita",
+   "nombre": "Humaitá",
+   "siaguapy": "https://siaguapy.mades.gov.py/historico-datos/14/humaita",
+   "umbrales": {
+    "alerta": null,
+    "critico": null,
+    "desastre": null
+   },
+   "codigo_dmh": "2000086252",
+   "dmh": "https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086252",
+   "max_m": 7.74,
+   "max_fecha": "2019-06-07",
+   "min_m": -0.25,
+   "min_fecha": "2021-10-02",
+   "ultima_fecha": "2026-12-20",
+   "nivel": 7.55,
+   "cambio_dia_cm": 30,
+   "cambio_7d_cm": 150,
+   "estado": "sin clasificar",
+   "desde": "2021-12-20",
+   "dias": 1822,
+   "estado_mades": "normal",
+   "lat": -27.07,
+   "lon": -58.50222
   }
  ]
 }

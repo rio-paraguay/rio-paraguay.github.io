@@ -211,6 +211,15 @@ def main():
     except Exception as e:
         print("DMH reporte: ERROR", e)
         reporte = None
+    # Estados que solo salen en la imagen del reporte (no en el texto).
+    # Se cargan a mano en data/estados_manual.json y valen solo para esa fecha.
+    ruta_manual = os.path.join(DATA, "estados_manual.json")
+    if reporte and os.path.exists(ruta_manual):
+        with open(ruta_manual, encoding="utf-8") as f:
+            manual = json.load(f)
+        if manual.get("fecha") == reporte["fecha"]:
+            for k, v in manual.get("estados", {}).items():
+                reporte["estados"].setdefault(sin_tildes(k), v)
     if reporte:
         print("Reporte DMH", reporte["fecha"], "->", reporte["estados"])
 
