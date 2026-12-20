@@ -18,7 +18,7 @@ concurrency:
 jobs:
   actualizar:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
 
@@ -27,7 +27,7 @@ jobs:
           python-version: "3.12"
 
       - name: Bajar niveles (DMH y SIAGUAPY)
-        run: python actualizar_niveles.py
+        run: python -u actualizar_niveles.py
 
       - name: Guardar cambios solo si hay datos nuevos
         run: |

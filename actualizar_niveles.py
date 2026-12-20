@@ -66,11 +66,11 @@ NOTAS = {
 }
 
 
-def leer(url, intentos=3):
+def leer(url, intentos=3, espera=40):
     pedido = urllib.request.Request(url, headers=UA)
     for i in range(intentos):
         try:
-            with urllib.request.urlopen(pedido, timeout=90) as r:
+            with urllib.request.urlopen(pedido, timeout=espera) as r:
                 return r.read().decode("utf-8", errors="replace")
         except Exception as e:
             if i == intentos - 1:
@@ -215,6 +215,7 @@ def main():
         print("Reporte DMH", reporte["fecha"], "->", reporte["estados"])
 
     errores = 0
+    siagua_ok = True   # si SIAGUAPY no responde, se saltea por el resto de la corrida
     salida = []
     for est in ESTACIONES:
         slug = est["slug"]
@@ -224,9 +225,9 @@ def main():
         meta = dict(anterior.get(slug, {}))
         meta.update({k: est[k] for k in ("id", "slug", "nombre")})
         meta["siaguapy"] = SIAGUA_PAGINA.format(**est)
-        if "lat" not in meta:
+        if "lat" not in meta and siagua_ok:
             try:
-                p = leer(meta["siaguapy"])
+                p = leer(meta["siaguapy"], intentos=1, espera=20)
                 lat = re.search(r'"latitude":\s*(-?\d+(?:\.\d+)?)', p)
                 lon = re.search(r'"longitude":\s*(-?\d+(?:\.\d+)?)', p)
                 if lat and lon:
@@ -234,9 +235,11 @@ def main():
             except Exception as e:
                 print(f"{est['nombre']}: coordenadas ERROR {e}")
 
-        # 1) SIAGUAPY: 5 anos + umbrales
+        # 1) SIAGUAPY: 5 anos + umbrales (opcional: la DMH alcanza para el dia a dia)
         try:
-            j = json.loads(leer(SIAGUA.format(id=est["id"])))
+            if not siagua_ok:
+                raise RuntimeError("salteado")
+            j = json.loads(leer(SIAGUA.format(id=est["id"]), intentos=1, espera=25))
             for ms, v in j.get("series_data", []):
                 if v is None:
                     continue
@@ -245,8 +248,9 @@ def main():
             meta["umbrales"] = {"alerta": j.get("alert"), "critico": j.get("critical"),
                                 "desastre": j.get("disaster")}
         except Exception as e:
-            errores += 1
-            print(f"{est['nombre']}: SIAGUAPY ERROR {e}")
+            if siagua_ok:
+                print(f"{est['nombre']}: SIAGUAPY no responde ({e}); se usa solo la DMH")
+            siagua_ok = False
 
         # 2) DMH: nivel de hoy, ultimos 15 dias y record
         fila = dmh.get(est["dmh"])
@@ -309,7 +313,8 @@ def main():
                    "fuentes": ["SIAGUAPY (MADES)", "DMH (DINAC)", "Armada Nacional", "ANNP"],
                    "licencia": "CC BY 4.0",
                    "estaciones": salida}, f, ensure_ascii=False, indent=1)
-    if errores == len(ESTACIONES):
+    if not dmh and not siagua_ok:
+        print("Ni la DMH ni SIAGUAPY respondieron.")
         sys.exit(1)
 
 
