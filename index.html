@@ -4,60 +4,116 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Visor Hidrológico — Río Paraguay</title>
-<meta name="description" content="Niveles del río Paraguay en Asunción, Concepción y Pilar comparados con las grandes crecidas. Datos DMH, actualización diaria.">
+<meta name="description" content="Niveles del río Paraguay en 13 ciudades, estado oficial de la DMH y comparación con las grandes crecidas. Se actualiza solo con datos de la DMH y SIAGUAPY (MADES).">
+<meta property="og:title" content="Visor Hidrológico — Río Paraguay">
+<meta property="og:description" content="Niveles del río Paraguay en 13 ciudades, estado oficial y comparación con las grandes crecidas.">
+<meta property="og:url" content="https://rio-paraguay.github.io/">
+<meta name="theme-color" content="#0b4f8a">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js" defer></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
 <style>
-:root { font-family: system-ui, Arial, sans-serif; color: #17304b; background: #f1f5fa; }
-* { box-sizing: border-box; }
-body { margin: 0; padding: 24px; }
-main { max-width: 1120px; margin: auto; }
-.logos { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
-.logos img:first-child { width: 220px; max-width: 48%; height: auto; object-fit: contain; }
-.logos img:last-child { width: 125px; max-width: 35%; height: auto; object-fit: contain; }
-h1 { font-size: clamp(24px, 3.3vw, 34px); margin: 20px 0 4px; }
-.sub { color: #5b6f83; margin: 0 0 18px; }
-
-.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 4px; }
-.tab {
-  font: inherit; font-weight: 600; font-size: 16px; cursor: pointer;
-  padding: 10px 22px; border-radius: 999px; border: 2px solid #c9d6e3;
-  background: #fff; color: #17304b;
+:root {
+  font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  color: #17304b; background: #f1f5fa;
+  --desastre: #b71c1c; --critico: #e53935; --advertencia: #f57c00;
+  --vigilancia: #f9a825; --normal: #2e7d32; --sin: #90a4ae; --azul: #0874b6;
 }
-.tab:hover { border-color: #0874b6; }
-.tab[aria-selected="true"] { background: #0874b6; border-color: #0874b6; color: #fff; }
-.tab .alerta { display: inline-block; width: 9px; height: 9px; border-radius: 50%;
-               margin-left: 8px; vertical-align: middle; background: transparent; }
-
-.card { background: #fff; border-radius: 15px; padding: 24px; margin: 18px 0; box-shadow: 0 3px 18px #1a36501a; }
-h2 { font-size: 21px; margin-top: 0; }
-.chart { height: 490px; position: relative; }
-.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; }
-.field { border-bottom: 1px solid #e6ebf0; padding: 8px 0; }
-.field strong { display: block; color: #40556a; font-size: 13px; margin-bottom: 5px; }
-.muted { color: #5b6f83; font-size: 14px; }
-.stats { display: flex; gap: 14px; flex-wrap: wrap; }
-.stat { background: #f4f7fb; border-radius: 10px; padding: 13px 18px; flex: 1; min-width: 170px; }
-.stat strong { display: block; font-size: 22px; margin-top: 5px; }
-.stat span { font-size: 13px; color: #536a82; }
-.orange { color: #c86a16; }
-.blue { color: #0874b6; }
-.red { color: #b3261e; }
-.green { color: #2e7d32; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 20px; }
+main { max-width: 1160px; margin: auto; }
 a { color: #0960a6; }
-#estado { font-size: 14px; color: #4a6075; }
-.acciones { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
-.boton { display: inline-block; padding: 8px 14px; border-radius: 8px; background: #e8f1fa;
-         color: #0960a6; text-decoration: none; font-size: 14px; font-weight: 600; border: 0; cursor: pointer; font-family: inherit; }
-.boton:hover { background: #d5e6f6; }
-footer { text-align: center; font-size: 13px; color: #5b6f83; margin: 24px 0 8px; }
 
-@media(max-width:650px) {
+.logos { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.logos img:first-child { width: 210px; max-width: 48%; height: auto; }
+.logos img:last-child { width: 120px; max-width: 35%; height: auto; }
+h1 { font-size: clamp(23px, 3.2vw, 34px); margin: 18px 0 4px; }
+.sub { color: #5b6f83; margin: 0 0 4px; }
+.actualizado { color: #5b6f83; font-size: 13px; margin: 0 0 16px; }
+
+/* Pestañas: una fila que se desliza en el celular */
+.tabs { display: flex; gap: 6px; overflow-x: auto; padding: 4px 2px 10px; scrollbar-width: thin;
+        position: sticky; top: 0; z-index: 1000; background: #f1f5fa; }
+.tab { font: inherit; font-weight: 600; font-size: 14px; cursor: pointer; white-space: nowrap;
+       padding: 8px 14px; border-radius: 999px; border: 2px solid #c9d6e3; background: #fff; color: #17304b;
+       display: inline-flex; align-items: center; gap: 7px; }
+.tab:hover { border-color: var(--azul); }
+.tab[aria-selected="true"] { background: var(--azul); border-color: var(--azul); color: #fff; }
+.tab .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; box-shadow: 0 0 0 2px #fff; }
+
+.card { background: #fff; border-radius: 15px; padding: 22px; margin: 16px 0; box-shadow: 0 3px 18px #1a36501a; }
+h2 { font-size: 20px; margin: 0 0 12px; }
+h3 { font-size: 15px; margin: 16px 0 8px; color: #40556a; }
+.muted { color: #5b6f83; font-size: 14px; }
+.small { font-size: 12px; color: #6b7f93; }
+
+/* Conteo por estado */
+.conteo { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.cuenta { border: 2px solid; border-radius: 12px; padding: 10px 12px; display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.cuenta b { color: #fff; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; flex: none; }
+
+/* Ranking */
+.fila { display: grid; grid-template-columns: 150px 1fr 82px 70px 120px; gap: 12px; align-items: center;
+        padding: 9px 4px; border-bottom: 1px solid #eef2f6; cursor: pointer; }
+.fila:hover { background: #f6f9fc; }
+.fila .nombre { font-weight: 700; }
+.barra { height: 16px; background: #e6edf4; border-radius: 8px; position: relative; overflow: visible; }
+.barra span { position: absolute; inset: 0 auto 0 0; border-radius: 8px; }
+.barra i { position: absolute; top: -4px; bottom: -4px; width: 2px; background: #17304b; }
+.nivel { font-weight: 700; font-size: 17px; text-align: right; }
+.cambio { font-size: 13px; text-align: right; }
+.badge { color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+         border-radius: 6px; padding: 5px 8px; text-align: center; }
+.sube { color: var(--desastre); } .baja { color: var(--normal); }
+
+#mapa { height: 430px; border-radius: 12px; }
+.dos { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; }
+
+/* Vista de estación */
+.chart { height: 470px; position: relative; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
+.stat { background: #f4f7fb; border-radius: 10px; padding: 12px 16px; }
+.stat strong { display: block; font-size: 22px; margin: 4px 0 2px; }
+.stat span { font-size: 13px; color: #536a82; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 12px; }
+.chip { font: inherit; font-size: 13px; cursor: pointer; padding: 5px 11px; border-radius: 999px;
+        border: 1.5px solid #c9d6e3; background: #fff; color: #40556a; }
+.chip.on { color: #fff; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; }
+.field { border-bottom: 1px solid #e6ebf0; padding: 7px 0; }
+.field strong { display: block; color: #40556a; font-size: 13px; margin-bottom: 4px; }
+.nota { background: #fff4e5; border-left: 4px solid var(--advertencia); padding: 10px 12px; border-radius: 8px; font-size: 14px; margin-top: 12px; }
+.acciones { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.boton { display: inline-block; padding: 8px 14px; border-radius: 8px; background: #e8f1fa; color: #0960a6;
+         text-decoration: none; font-size: 14px; font-weight: 600; border: 0; cursor: pointer; font-family: inherit; }
+.boton:hover { background: #d5e6f6; }
+#estado { font-size: 13px; color: #4a6075; }
+footer { text-align: center; font-size: 13px; color: #5b6f83; margin: 22px 0 8px; line-height: 1.6; }
+[hidden] { display: none !important; }
+/* Que nada empuje la página más ancha que la pantalla del celular. */
+html, body { overflow-x: hidden; }
+.dos > *, .stats > *, .grid > *, .conteo > *, .fila > * { min-width: 0; }
+.fila .nombre { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+@media (max-width: 820px) {
   body { padding: 12px; }
   .card { padding: 16px; }
-  .chart { height: 380px; }
+  .dos { grid-template-columns: 1fr; }
+  .fila { grid-template-columns: minmax(0, 1fr) 64px 92px; gap: 6px 8px; }
+  .badge { font-size: 10px; padding: 4px 5px; }
+  .stats { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .stat { padding: 10px 12px; }
+  .stat strong { font-size: 19px; }
+  .conteo { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .cuenta { padding: 8px; font-size: 14px; }
+  h1 { font-size: 22px; }
+  .tab { font-size: 13px; padding: 7px 12px; }
+  .fila .barra { grid-column: 1 / -1; grid-row: 2; }
+  .fila .cambio { display: none; }
+  .chart { height: 360px; }
   .grid { grid-template-columns: 1fr; }
-  .logos img:first-child { width: 160px; }
-  .tab { flex: 1; padding: 10px 8px; font-size: 15px; }
+  #mapa { height: 340px; }
+  .logos img:first-child { width: 150px; }
 }
 </style>
 </head>
@@ -69,247 +125,352 @@ footer { text-align: center; font-size: 13px; color: #5b6f83; margin: 24px 0 8px
   <img src="geolab%20logo%20negro%20(1).png" alt="GEO Lab">
 </div>
 
-<h1>COMPARACIÓN DE NIVELES DEL RÍO PARAGUAY</h1>
-<p class="sub" id="subtitulo">Elegí una ciudad</p>
+<h1>NIVELES DEL RÍO PARAGUAY</h1>
+<p class="sub" id="subtitulo">Situación en las estaciones hidrométricas, de norte a sur</p>
+<p class="actualizado" id="actualizado">Cargando datos...</p>
 
-<nav class="tabs" role="tablist" aria-label="Ciudades" id="tabs"></nav>
+<nav class="tabs" role="tablist" aria-label="Estaciones" id="tabs"></nav>
 
-<section class="card">
-  <h2 id="tituloGrafico">Evolución comparativa de niveles</h2>
-  <div class="chart">
-    <canvas id="grafico" role="img" aria-label="Gráfico comparativo de niveles del río Paraguay"></canvas>
+<!-- RESUMEN -->
+<section id="vistaResumen" hidden>
+  <div class="card">
+    <h2>Estado oficial de las estaciones</h2>
+    <div class="conteo" id="conteo"></div>
+    <p class="small" id="fuenteEstado"></p>
   </div>
-  <p id="estado" role="status" aria-live="polite">Cargando datos...</p>
-  <p class="muted">
-    Las series se alinean por número de día transcurrido desde el 1 de agosto de cada período.
-    La curva actual muestra solamente las mediciones disponibles; los días sin datos no se completan artificialmente.
-  </p>
-</section>
-
-<section class="card">
-  <h2>Indicadores de la estación</h2>
-  <div class="stats">
-    <div class="stat">
-      <span>Último registro 2026</span>
-      <strong class="blue" id="nivelActual">—</strong>
-      <span id="fechaActual">Cargando...</span>
+  <div class="dos">
+    <div class="card">
+      <h2>Nivel de hoy frente al récord</h2>
+      <div id="ranking"></div>
+      <p class="small">La barra muestra el nivel de hoy. La raya negra marca el máximo histórico de la DMH.
+        Tocá una estación para ver su gráfico.</p>
     </div>
-    <div class="stat">
-      <span>Cambio en el último día</span>
-      <strong id="variacion">—</strong>
-      <span id="variacionTxt">&nbsp;</span>
-    </div>
-    <div class="stat">
-      <span id="maxTitulo">Máximo de la serie histórica</span>
-      <strong class="orange" id="maxHistorico">—</strong>
-      <span id="fechaMaxHistorico">Calculando...</span>
-    </div>
-    <div class="stat">
-      <span>Distancia al máximo histórico</span>
-      <strong class="red" id="distancia">—</strong>
-      <span id="distanciaTxt">&nbsp;</span>
+    <div class="card">
+      <h2>Mapa</h2>
+      <div id="mapa" role="img" aria-label="Mapa de estaciones del río Paraguay"></div>
+      <p class="small">El color de cada punto es el estado oficial de la DMH.</p>
     </div>
   </div>
 </section>
 
-<section class="card">
-  <h2>Datos de la estación hidrométrica</h2>
-  <div class="grid" id="ficha"></div>
-  <p class="muted" id="fuente"></p>
-  <div class="acciones">
-    <a class="boton" id="bajarCsv" href="#" download>⬇ Bajar datos (CSV)</a>
-    <a class="boton" id="whatsapp" href="#" target="_blank" rel="noopener">Compartir por WhatsApp</a>
-    <button class="boton" id="copiar" type="button">Copiar link</button>
+<!-- ESTACIÓN -->
+<section id="vistaEstacion" hidden>
+  <div class="card">
+    <h2 id="tituloEstacion">Estación</h2>
+    <div class="stats">
+      <div class="stat"><span>Nivel de hoy</span><strong class="blue" id="sNivel">—</strong><span id="sFecha"></span></div>
+      <div class="stat"><span>Estado oficial (DMH)</span><strong id="sEstado">—</strong><span id="sEstadoFecha"></span></div>
+      <div class="stat"><span>Cambio en 1 día</span><strong id="sDia">—</strong><span>&nbsp;</span></div>
+      <div class="stat"><span>Cambio en 7 días</span><strong id="s7">—</strong><span>&nbsp;</span></div>
+      <div class="stat"><span>Máximo histórico (DMH)</span><strong style="color:#c86a16" id="sMax">—</strong><span id="sMaxFecha"></span></div>
+      <div class="stat"><span>Distancia al máximo</span><strong id="sDist">—</strong><span>&nbsp;</span></div>
+    </div>
+    <div class="nota" id="sNota" hidden></div>
+  </div>
+
+  <div class="card">
+    <h2>Evolución comparativa de niveles</h2>
+    <p class="muted" style="margin-top:-4px">Cada temporada va del 1 de agosto al 31 de julio. Tocá un año para mostrarlo u ocultarlo.</p>
+    <div class="chips" id="temporadas"></div>
+    <div class="chart"><canvas id="grafico" role="img" aria-label="Gráfico de niveles"></canvas></div>
+    <p id="estado" role="status" aria-live="polite"></p>
+    <p class="small">Las líneas de puntos son los umbrales de alerta, crítico y desastre de SIAGUAPY (MADES), cuando la estación los tiene.
+      Los días sin dato quedan vacíos; no se completan.</p>
+  </div>
+
+  <div class="card">
+    <h2>Datos de la estación</h2>
+    <div class="grid" id="ficha"></div>
+    <div class="acciones">
+      <a class="boton" id="bajarCsv" href="#" download>⬇ Bajar datos (CSV)</a>
+      <a class="boton" id="whatsapp" href="#" target="_blank" rel="noopener">Compartir por WhatsApp</a>
+      <button class="boton" id="copiar" type="button">Copiar link</button>
+    </div>
   </div>
 </section>
 
 <footer>
-  Datos: Dirección de Meteorología e Hidrología (DMH), en cooperación con la ANNP.
-  Se actualizan solos dos veces por día.<br>
+  Datos: Dirección de Meteorología e Hidrología (DMH – DINAC), Armada Nacional, ANNP y
+  <a href="https://siaguapy.mades.gov.py/alertas-hidrologicas" target="_blank" rel="noopener">SIAGUAPY (MADES)</a>.
+  Se revisan solos cada hora y se guardan apenas la DMH publica el dato del día.<br>
+  Esto es un visor informativo; para avisos oficiales seguí a la DMH y a la SEN.<br>
   Datos y código de uso libre citando la fuente (CC BY 4.0).
+  <a href="https://github.com/rio-paraguay/rio-paraguay.github.io" target="_blank" rel="noopener">Código</a>
 </footer>
-
 </main>
 
 <script>
-// ---------------------------------------------------------------
-// Una entrada por ciudad. Para sumar otra, se copia un bloque,
-// se pone su carpeta con niveles.csv y su código DMH.
-// "cols" dice en qué columna del CSV está la fecha y el nivel de
-// cada serie (contando desde 0).
-// ---------------------------------------------------------------
-const CIUDADES = [
-  {
-    id: 'asuncion', nombre: 'Asunción', csv: 'niveles.csv', codigo: '2000086218',
-    referencia: 'Km 390 (ANNP)',
-    series: [
-      { label: '1982–1983 (histórico)', f: 5, n: 6, color: '#e58a22' },
-      { label: '2018–2019', f: 1, n: 2, color: '#6755b8' },
-      { label: '2026 (registros disponibles)', f: 3, n: 4, color: '#008fd3', actual: true }
-    ]
-  },
-  {
-    id: 'concepcion', nombre: 'Concepción', csv: 'concepcion/niveles.csv', codigo: '2000086134',
-    referencia: '',
-    series: [
-      { label: '1991–1992 (histórico)', f: 1, n: 2, color: '#e58a22' },
-      { label: '2018–2019', f: 3, n: 4, color: '#6755b8' },
-      { label: '2026 (registros disponibles)', f: 5, n: 6, color: '#008fd3', actual: true }
-    ]
-  },
-  {
-    id: 'pilar', nombre: 'Pilar', csv: 'pilar/niveles.csv', codigo: '2000086255',
-    referencia: '',
-    series: [
-      { label: '1982–1983 (histórico)', f: 5, n: 6, color: '#e58a22' },
-      { label: '2018–2019', f: 1, n: 2, color: '#6755b8' },
-      { label: '2026 (registros disponibles)', f: 3, n: 4, color: '#008fd3', actual: true }
-    ]
-  }
-];
-
-const el = id => document.getElementById(id);
+const ESTADOS = {
+  'desastre':       { t: 'Desastre',       c: '#b71c1c', o: 0 },
+  'critico':        { t: 'Crítico',        c: '#e53935', o: 1 },
+  'advertencia':    { t: 'Advertencia',    c: '#f57c00', o: 2 },
+  'vigilancia':     { t: 'Vigilancia',     c: '#f9a825', o: 3 },
+  'normal':         { t: 'Normal',         c: '#2e7d32', o: 4 },
+  'sin clasificar': { t: 'Sin clasificar', c: '#90a4ae', o: 5 }
+};
+const PALETA = ['#008fd3', '#e58a22', '#6755b8', '#2a9d8f', '#d62f7f', '#8d6e63', '#5c6bc0', '#43a047', '#9e9d24', '#ad1457'];
 const MESES = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
-const num = v => { const s = String(v ?? '').trim().replace(',', '.'); if (!s) return null; const n = Number(s); return Number.isFinite(n) ? n : null; };
-const fmtFecha = v => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); return m ? `${m[3]}/${m[2]}/${m[1]}` : (v || 'sin fecha'); };
-const m2 = v => v.toFixed(2).replace('.', ',') + ' m';
-const cache = {};
-let grafico = null;
+const el = id => document.getElementById(id);
+const m2 = v => v == null ? '—' : v.toFixed(2).replace('.', ',') + ' m';
+const fecha = v => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); return m ? `${m[3]}/${m[2]}/${m[1]}` : (v || ''); };
+const cm = v => v == null ? '—' : (v > 0 ? '▲ +' : v < 0 ? '▼ ' : '') + v + ' cm';
+const est = s => ESTADOS[s] || ESTADOS['sin clasificar'];
 
-async function cargarCsv(c) {
-  if (cache[c.id]) return cache[c.id];
-  const r = await fetch(c.csv + '?v=' + Date.now(), { cache: 'no-store' });
-  if (!r.ok) throw Error('No se encontró ' + c.csv + ' (HTTP ' + r.status + ')');
-  const filas = (await r.text()).replace(/^\uFEFF/, '').split(/\r?\n/).slice(1)
-    .filter(l => l.trim() && !l.trim().startsWith('#'))
-    .map(l => l.split(','))
-    .filter(a => a.length >= 7 && Number.isInteger(Number(a[0])) && Number(a[0]) > 0)
-    .sort((a, b) => Number(a[0]) - Number(b[0]));
-  if (!filas.length) throw Error('El CSV no tiene registros válidos');
-  return (cache[c.id] = filas);
+let META = null, mapa = null, grafico = null;
+const series = {};
+const elegidas = {};
+
+async function cargarMeta() {
+  const r = await fetch('data/estaciones.json?v=' + Date.now(), { cache: 'no-store' });
+  if (!r.ok) throw Error('No se encontró data/estaciones.json (HTTP ' + r.status + ')');
+  META = await r.json();
+}
+async function cargarSerie(slug) {
+  if (series[slug]) return series[slug];
+  const r = await fetch('data/' + slug + '.csv?v=' + Date.now(), { cache: 'no-store' });
+  if (!r.ok) throw Error('No se encontró data/' + slug + '.csv (HTTP ' + r.status + ')');
+  const filas = (await r.text()).replace(/^\uFEFF/, '').trim().split(/\r?\n/).slice(1)
+    .map(l => l.split(',')).filter(a => a.length >= 2 && a[1] !== '')
+    .map(a => ({ f: a[0], n: Number(a[1]) })).filter(x => Number.isFinite(x.n));
+  return (series[slug] = filas);
 }
 
-function etiqueta(fecha, dia) {
-  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(fecha || '');
-  if (m) return `${m[3]} ${MESES[Number(m[2]) - 1]}`;
-  const d = new Date(Date.UTC(2001, 7, dia));
-  return String(d.getUTCDate()).padStart(2, '0') + ' ' + MESES[d.getUTCMonth()];
+// Temporada hidrológica: 1 de agosto a 31 de julio.
+function temporada(f) { const y = +f.slice(0, 4), m = +f.slice(5, 7); return m >= 8 ? y : y - 1; }
+function diaDe(f) {
+  const t = temporada(f);
+  return Math.round((Date.UTC(+f.slice(0, 4), +f.slice(5, 7) - 1, +f.slice(8, 10)) - Date.UTC(t, 7, 1)) / 864e5);
+}
+const nombreT = t => `${t}–${t + 1}`;
+
+function armarTabs() {
+  const nav = el('tabs');
+  nav.innerHTML = '';
+  const items = [{ slug: 'resumen', nombre: 'Resumen' }, ...META.estaciones];
+  items.forEach(e => {
+    const b = document.createElement('button');
+    b.className = 'tab'; b.type = 'button'; b.role = 'tab'; b.dataset.id = e.slug;
+    b.innerHTML = (e.slug === 'resumen' ? '' : `<span class="dot" style="background:${est(e.estado).c}"></span>`) + e.nombre;
+    b.onclick = () => ir(e.slug);
+    nav.appendChild(b);
+  });
+  nav.addEventListener('keydown', ev => {
+    if (!['ArrowLeft', 'ArrowRight'].includes(ev.key)) return;
+    const t = [...nav.children], i = t.indexOf(document.activeElement);
+    const j = (i + (ev.key === 'ArrowRight' ? 1 : -1) + t.length) % t.length;
+    t[j].focus(); t[j].click();
+  });
 }
 
-async function mostrar(id) {
-  const c = CIUDADES.find(x => x.id === id) || CIUDADES[0];
-  document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.id === c.id));
-  if (location.hash !== '#' + c.id) history.replaceState(null, '', '#' + c.id);
-  document.title = 'Visor Hidrológico — ' + c.nombre;
-  const hist = c.series[0], actual = c.series.find(s => s.actual);
-  el('subtitulo').textContent = `Río Paraguay — Estación hidrométrica de ${c.nombre} · Comparativo ` +
-    c.series.map(s => s.label.replace(/ \(.*\)/, '')).join(' / ');
-  el('tituloGrafico').textContent = 'Evolución comparativa de niveles — ' + c.nombre;
+function ir(slug) {
+  const e = META.estaciones.find(x => x.slug === slug);
+  const id = e ? slug : 'resumen';
+  if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+  document.querySelectorAll('.tab').forEach(t => {
+    const on = t.dataset.id === id;
+    t.setAttribute('aria-selected', on);
+    if (on) t.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+  });
+  el('vistaResumen').hidden = !!e;
+  el('vistaEstacion').hidden = !e;
+  document.title = 'Visor Hidrológico — ' + (e ? e.nombre : 'Río Paraguay');
+  if (e) mostrarEstacion(e); else mostrarResumen();
+}
+
+// ---------------- RESUMEN ----------------
+function mostrarResumen() {
+  const E = META.estaciones;
+  const cuenta = {};
+  E.forEach(e => { cuenta[e.estado] = (cuenta[e.estado] || 0) + 1; });
+  el('conteo').innerHTML = Object.entries(ESTADOS).filter(([k]) => k !== 'sin clasificar' || cuenta[k])
+    .map(([k, v]) => `<div class="cuenta" style="border-color:${v.c}"><b style="background:${v.c}">${cuenta[k] || 0}</b>${v.t}</div>`).join('');
+  const rep = META.reporte_dmh;
+  el('fuenteEstado').innerHTML = rep
+    ? `Según el <a href="${rep.url}" target="_blank" rel="noopener">reporte de la DMH del ${fecha(rep.fecha)}</a>, que clasifica por percentiles históricos de cada estación. "Sin clasificar": la estación no figura en el texto del reporte.`
+    : 'No se pudo leer el reporte de la DMH.';
+
+  const tope = Math.max(...E.map(e => Math.max(e.max_m || 0, e.nivel || 0))) * 1.04;
+  el('ranking').innerHTML = '';
+  E.forEach(e => {
+    const s = est(e.estado);
+    const d = document.createElement('div');
+    d.className = 'fila';
+    d.title = 'Ver ' + e.nombre;
+    d.innerHTML =
+      `<div class="nombre">${e.nombre}</div>` +
+      `<div class="barra"><span style="width:${100 * e.nivel / tope}%;background:${s.c}"></span>` +
+      (e.max_m ? `<i style="left:${100 * e.max_m / tope}%" title="Máximo ${m2(e.max_m)} (${fecha(e.max_fecha)})"></i>` : '') + `</div>` +
+      `<div class="nivel" style="color:${s.c}">${m2(e.nivel)}</div>` +
+      `<div class="cambio ${e.cambio_dia_cm > 0 ? 'sube' : e.cambio_dia_cm < 0 ? 'baja' : ''}">${cm(e.cambio_dia_cm)}</div>` +
+      `<div class="badge" style="background:${s.c}">${s.t}</div>`;
+    d.onclick = () => ir(e.slug);
+    el('ranking').appendChild(d);
+  });
+
+  if (!mapa && window.L) {
+    // En el celular el mapa no se arrastra con un dedo, así no traba el scroll de la página.
+    mapa = L.map('mapa', { scrollWheelZoom: false, dragging: !L.Browser.mobile, tap: false });
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+      { maxZoom: 16, attribution: 'Mapa © Esri' }).addTo(mapa);
+    const pts = [];
+    E.filter(e => e.lat).forEach(e => {
+      const s = est(e.estado);
+      pts.push([e.lat, e.lon]);
+      L.circleMarker([e.lat, e.lon], { radius: 9, color: '#fff', weight: 2, fillColor: s.c, fillOpacity: 1 })
+        .bindTooltip(`<b>${e.nombre}</b> ${m2(e.nivel)} · ${s.t}`)
+        .on('click', () => ir(e.slug)).addTo(mapa);
+    });
+    mapa.fitBounds(pts, { padding: [24, 24] });
+  } else if (mapa) {
+    setTimeout(() => mapa.invalidateSize(), 50);
+  }
+}
+
+// ---------------- ESTACIÓN ----------------
+async function mostrarEstacion(e) {
+  const s = est(e.estado);
+  el('tituloEstacion').textContent = 'Estación ' + e.nombre;
+  el('sNivel').textContent = m2(e.nivel);
+  el('sFecha').textContent = fecha(e.ultima_fecha);
+  el('sEstado').textContent = s.t;
+  el('sEstado').style.color = s.c;
+  el('sEstadoFecha').textContent = e.estado_fecha ? 'Reporte del ' + fecha(e.estado_fecha) : 'No figura en el reporte de hoy';
+  el('sDia').textContent = cm(e.cambio_dia_cm);
+  el('sDia').className = e.cambio_dia_cm > 0 ? 'sube' : e.cambio_dia_cm < 0 ? 'baja' : '';
+  el('s7').textContent = cm(e.cambio_7d_cm);
+  el('s7').className = e.cambio_7d_cm > 0 ? 'sube' : e.cambio_7d_cm < 0 ? 'baja' : '';
+  el('sMax').textContent = m2(e.max_m);
+  el('sMaxFecha').textContent = fecha(e.max_fecha);
+  const dist = e.max_m != null ? Math.round((e.max_m - e.nivel) * 100) : null;
+  el('sDist').textContent = dist == null ? '—' : dist > 0 ? 'Faltan ' + dist + ' cm' : (dist === 0 ? '¡Récord hoy!' : 'Superado por ' + (-dist) + ' cm');
+  el('sDist').style.color = dist != null && dist <= 0 ? '#b71c1c' : '';
+  const notas = [];
+  if (e.record_anterior_m) notas.push(`Récord anterior: <b>${m2(e.record_anterior_m)}</b> (${e.record_anterior_fecha}).`);
+  if (e.nota) notas.push(e.nota + (e.fuente_nota ? ` <span class="small">Fuente: ${e.fuente_nota}.</span>` : ''));
+  el('sNota').hidden = !notas.length;
+  el('sNota').innerHTML = notas.join(' ');
+
+  const u = e.umbrales || {};
+  el('ficha').innerHTML = [
+    ['Estación', e.nombre], ['Río', 'Paraguay'],
+    ['Código DMH', e.codigo_dmh || '—'],
+    ['Umbrales SIAGUAPY (MADES)', u.alerta != null ? `Alerta ${m2(u.alerta)} · Crítico ${m2(u.critico)} · Desastre ${m2(u.desastre)}` : 'Esta estación no tiene umbrales cargados'],
+    ['Mínimo histórico (DMH)', e.min_m != null ? `${m2(e.min_m)} — ${fecha(e.min_fecha)}` : '—'],
+    ['Datos en este visor', `${e.dias} días, desde ${fecha(e.desde)}`],
+    ['Unidad', 'Metros (m), respecto al cero de la escala'],
+    ['Fuentes', `<a href="${e.dmh}" target="_blank" rel="noopener">DMH</a> · <a href="${e.siaguapy}" target="_blank" rel="noopener">SIAGUAPY</a>`]
+  ].map(([k, v]) => `<div class="field"><strong>${k}</strong>${v}</div>`).join('');
+
+  const link = location.origin + location.pathname + '#' + e.slug;
+  el('bajarCsv').href = 'data/' + e.slug + '.csv';
+  el('bajarCsv').setAttribute('download', 'nivel_rio_paraguay_' + e.slug + '.csv');
+  el('whatsapp').href = 'https://wa.me/?text=' + encodeURIComponent(
+    `Río Paraguay en ${e.nombre}: ${m2(e.nivel)} (${fecha(e.ultima_fecha)}), ${cm(e.cambio_dia_cm)} en un día. Estado DMH: ${s.t}. ${link}`);
+  el('copiar').onclick = () => navigator.clipboard.writeText(link).then(() => {
+    el('copiar').textContent = '¡Copiado!'; setTimeout(() => el('copiar').textContent = 'Copiar link', 1500);
+  });
+
   el('estado').textContent = 'Cargando datos...';
-
   let filas;
-  try { filas = await cargarCsv(c); }
-  catch (e) { el('estado').textContent = 'Error: ' + e.message; return; }
+  try { filas = await cargarSerie(e.slug); }
+  catch (err) { el('estado').textContent = 'Error: ' + err.message; return; }
+  dibujar(e, filas);
+}
 
-  const labels = filas.map(a => etiqueta(a[1], Number(a[0])));
+function dibujar(e, filas) {
+  // Agrupar por temporada
+  const porT = {};
+  filas.forEach(x => { const t = temporada(x.f); (porT[t] = porT[t] || []).push(x); });
+  // Se ignoran temporadas con menos de 10 días (sueltas de otra serie).
+  const temps = Object.keys(porT).map(Number).filter(t => porT[t].length >= 10).sort((a, b) => b - a);
+  const actual = temps[0];
+  // Colores fijos para las temporadas importantes, así se reconocen en todas las estaciones.
+  const FIJOS = { 1982: '#e58a22', 1991: '#e58a22', 2018: '#6755b8', 2023: '#2a9d8f', 2024: '#8d6e63' };
+  const resto = ['#d62f7f', '#5c6bc0', '#43a047', '#9e9d24', '#ad1457', '#00897b', '#6d4c41'];
+  const colorT = {};
+  let k = 0;
+  temps.forEach(t => colorT[t] = t === actual ? '#008fd3' : (FIJOS[t] || resto[k++ % resto.length]));
+
+  if (!elegidas[e.slug]) {
+    const def = new Set([actual]);
+    if (e.max_fecha && porT[temporada(e.max_fecha)]) def.add(temporada(e.max_fecha));
+    const vieja = temps.filter(t => t < 2000).at(-1);   // la gran crecida histórica (1982–83 o 1991–92)
+    if (vieja != null) def.add(vieja);
+    if (porT[2018]) def.add(2018);
+    temps.filter(t => porT[t].length > 200).slice(1, 3).forEach(t => { if (def.size < 4) def.add(t); });
+    elegidas[e.slug] = def;
+  }
+  const sel = elegidas[e.slug];
+
+  el('temporadas').innerHTML = '';
+  temps.forEach(t => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip' + (sel.has(t) ? ' on' : '');
+    b.textContent = nombreT(t) + (t === actual ? ' (actual)' : '');
+    if (sel.has(t)) { b.style.background = colorT[t]; b.style.borderColor = colorT[t]; }
+    b.setAttribute('aria-pressed', sel.has(t));
+    b.onclick = () => { sel.has(t) ? sel.delete(t) : sel.add(t); if (!sel.size) sel.add(actual); dibujar(e, filas); };
+    el('temporadas').appendChild(b);
+  });
+
+  const labels = Array.from({ length: 366 }, (_, i) => {
+    const d = new Date(Date.UTC(2001, 7, 1 + i));
+    return String(d.getUTCDate()).padStart(2, '0') + ' ' + MESES[d.getUTCMonth()];
+  });
+  const datasets = [...sel].sort((a, b) => a - b).map(t => {
+    const arr = new Array(366).fill(null), fechas = new Array(366).fill(null);
+    porT[t].forEach(x => { const i = diaDe(x.f); if (i >= 0 && i < 366) { arr[i] = x.n; fechas[i] = x.f; } });
+    return { label: nombreT(t), data: arr, fechas, borderColor: colorT[t], backgroundColor: colorT[t],
+             borderWidth: t === actual ? 3.5 : 2, pointRadius: 0, pointHoverRadius: 4, tension: 0.15, spanGaps: 3 };
+  });
+  const linea = (label, v, color, dash) => ({ label, data: new Array(366).fill(v), borderColor: color, backgroundColor: color,
+    borderWidth: 1.5, borderDash: dash, pointRadius: 0, pointHoverRadius: 0, fill: false, umbral: true });
+  const u = e.umbrales || {};
+  if (u.alerta != null) datasets.push(linea('Alerta (MADES)', u.alerta, '#f9a825', [3, 4]));
+  if (u.critico != null) datasets.push(linea('Crítico (MADES)', u.critico, '#f57c00', [3, 4]));
+  if (u.desastre != null) datasets.push(linea('Desastre (MADES)', u.desastre, '#b71c1c', [3, 4]));
+  if (e.max_m != null) datasets.push(linea(`Máximo DMH ${m2(e.max_m)} (${(e.max_fecha || '').slice(0, 4)})`, e.max_m, '#17304b', [8, 5]));
+
   if (grafico) grafico.destroy();
   grafico = new Chart(el('grafico'), {
     type: 'line',
-    data: {
-      labels,
-      datasets: c.series.map(s => ({
-        label: s.label, data: filas.map(a => num(a[s.n])),
-        borderColor: s.color, backgroundColor: s.color,
-        borderWidth: s.actual ? 3 : 2, pointRadius: 0, pointHoverRadius: 5,
-        tension: 0.16, spanGaps: false
-      }))
-    },
+    data: { labels, datasets },
     options: {
-      responsive: true, maintainAspectRatio: false,
+      responsive: true, maintainAspectRatio: false, animation: { duration: 300 },
       interaction: { mode: 'index', intersect: false },
       plugins: {
-        legend: { position: 'bottom' },
-        tooltip: { callbacks: {
-          title: it => 'Día ' + filas[it[0].dataIndex][0] + ' de comparación',
-          label: ctx => {
-            const s = c.series[ctx.datasetIndex], a = filas[ctx.dataIndex];
-            return s.label + ': ' + (ctx.parsed.y === null ? 'Sin dato' : ctx.parsed.y.toFixed(2) + ' m') + ' — ' + fmtFecha(a[s.f]);
+        legend: { position: 'bottom', labels: { boxWidth: 18, usePointStyle: false } },
+        tooltip: {
+          filter: it => !it.dataset.umbral && it.parsed.y != null,
+          callbacks: {
+            title: it => it.length ? it[0].label : '',
+            label: c => `${c.dataset.label}: ${c.parsed.y.toFixed(2)} m — ${fecha(c.dataset.fechas[c.dataIndex])}`
           }
-        } }
+        }
       },
       scales: {
-        x: { title: { display: true, text: 'Mes y día' }, ticks: { maxTicksLimit: 13, maxRotation: 0, autoSkip: true } },
+        x: { ticks: { maxTicksLimit: innerWidth < 600 ? 6 : 13, maxRotation: 0, autoSkip: true }, grid: { display: false } },
         y: { title: { display: true, text: 'Nivel del río (m)' } }
       }
     }
   });
-
-  // Indicadores
-  const conDato = filas.filter(a => num(a[actual.n]) !== null);
-  const ult = conDato.at(-1), ant = conDato.at(-2);
-  const hs = filas.filter(a => num(a[hist.n]) !== null);
-  const max = hs.reduce((b, a) => !b || num(a[hist.n]) > num(b[hist.n]) ? a : b, null);
-  el('maxTitulo').textContent = 'Máximo de la serie ' + hist.label.replace(/ \(.*\)/, '');
-  el('nivelActual').textContent = ult ? m2(num(ult[actual.n])) : 'Sin datos';
-  el('fechaActual').textContent = ult ? fmtFecha(ult[actual.f]) : 'Sin mediciones';
-  if (ult && ant) {
-    const v = Math.round((num(ult[actual.n]) - num(ant[actual.n])) * 100);
-    el('variacion').textContent = (v > 0 ? '▲ +' : v < 0 ? '▼ ' : '') + v + ' cm';
-    el('variacion').className = v > 0 ? 'red' : (v < 0 ? 'green' : '');
-    el('variacionTxt').textContent = v > 0 ? 'El río está subiendo' : (v < 0 ? 'El río está bajando' : 'Sin cambio');
-  }
-  el('maxHistorico').textContent = max ? m2(num(max[hist.n])) : 'Sin datos';
-  el('fechaMaxHistorico').textContent = max ? fmtFecha(max[hist.f]) : '';
-  if (ult && max) {
-    const d = num(max[hist.n]) - num(ult[actual.n]);
-    el('distancia').textContent = d > 0 ? 'Faltan ' + Math.round(d * 100) + ' cm' : 'Superado por ' + Math.round(-d * 100) + ' cm';
-    el('distanciaTxt').textContent = 'respecto a ' + hist.label.replace(/ \(.*\)/, '');
-  }
-  el('estado').textContent = 'Datos cargados: ' + c.series.map(s =>
-    filas.filter(a => num(a[s.n]) !== null).length + ' de ' + s.label.replace(/ \(.*\)/, '')).join(', ') + '.';
-
-  // Ficha
-  const dmh = 'https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=' + c.codigo;
-  el('ficha').innerHTML = [
-    ['Estación', c.nombre], ['Río', 'Paraguay'], ['Código DMH (estación convencional)', c.codigo],
-    c.referencia ? ['Referencia fluvial', c.referencia] : null,
-    ['Unidad', 'Metros (m), respecto al cero de escala hidrométrica'],
-    ['Series comparadas', c.series.map(s => s.label.replace(/ \(.*\)/, '')).join(' · ')],
-    ['Institución que publica los registros', 'Dirección de Meteorología e Hidrología (DMH)'],
-    ['Institución de cooperación y referencia', 'Administración Nacional de Navegación y Puertos (ANNP)']
-  ].filter(Boolean).map(([k, v]) => `<div class="field"><strong>${k}</strong>${v}</div>`).join('');
-  el('fuente').innerHTML = `Fuente: <a href="${dmh}" target="_blank" rel="noopener noreferrer">DMH — Estación ${c.nombre}</a>.`;
-
-  // Compartir
-  const link = location.href.split('#')[0] + '#' + c.id;
-  el('bajarCsv').href = c.csv;
-  el('bajarCsv').setAttribute('download', 'niveles_' + c.id + '.csv');
-  const msj = `Río Paraguay en ${c.nombre}: ${ult ? m2(num(ult[actual.n])) : ''} (${ult ? fmtFecha(ult[actual.f]) : ''}). Mirá el gráfico: ${link}`;
-  el('whatsapp').href = 'https://wa.me/?text=' + encodeURIComponent(msj);
-  el('copiar').onclick = () => navigator.clipboard.writeText(link).then(() => {
-    el('copiar').textContent = '¡Copiado!'; setTimeout(() => el('copiar').textContent = 'Copiar link', 1500);
-  });
+  el('estado').textContent = `Temporadas con datos: ${temps.length} (${nombreT(temps.at(-1))} a ${nombreT(actual)}). ` +
+    `Serie total: ${filas.length} días.`;
 }
 
-window.addEventListener('DOMContentLoaded', () => {
-  const nav = el('tabs');
-  CIUDADES.forEach(c => {
-    const b = document.createElement('button');
-    b.className = 'tab'; b.type = 'button'; b.role = 'tab'; b.dataset.id = c.id;
-    b.textContent = c.nombre;
-    b.onclick = () => mostrar(c.id);
-    nav.appendChild(b);
-  });
-  // Flechas del teclado para moverse entre pestañas.
-  nav.addEventListener('keydown', e => {
-    if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
-    const t = [...nav.children], i = t.indexOf(document.activeElement);
-    const j = (i + (e.key === 'ArrowRight' ? 1 : -1) + t.length) % t.length;
-    t[j].focus(); t[j].click();
-  });
-  if (typeof Chart === 'undefined') { el('estado').textContent = 'Error: no se pudo cargar Chart.js'; return; }
-  mostrar(location.hash.slice(1));
-  window.addEventListener('hashchange', () => mostrar(location.hash.slice(1)));
+window.addEventListener('DOMContentLoaded', async () => {
+  try {
+    await cargarMeta();
+  } catch (err) {
+    el('actualizado').textContent = 'Error: ' + err.message;
+    return;
+  }
+  const [f, h] = (META.actualizado || '').split(' ');
+  el('actualizado').textContent = `Actualizado: ${fecha(f)} ${h || ''} (hora de Paraguay) · ${META.estaciones.length} estaciones`;
+  armarTabs();
+  if (typeof Chart === 'undefined') el('estado').textContent = 'Error: no se pudo cargar Chart.js';
+  ir(location.hash.slice(1));
+  window.addEventListener('hashchange', () => ir(location.hash.slice(1)));
 });
 </script>
 </body>
