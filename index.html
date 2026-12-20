@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Visor Hidrológico — Río Paraguay</title>
-<meta name="description" content="Niveles del río Paraguay en 13 ciudades, estado oficial de la DMH y comparación con las grandes crecidas. Se actualiza solo con datos de la DMH y SIAGUAPY (MADES).">
+<meta name="description" content="Niveles del río Paraguay en 10 estaciones, estado oficial de la DMH y comparación con las grandes crecidas. Se actualiza solo con datos de la DMH.">
 <meta property="og:title" content="Visor Hidrológico — Río Paraguay">
-<meta property="og:description" content="Niveles del río Paraguay en 13 ciudades, estado oficial y comparación con las grandes crecidas.">
+<meta property="og:description" content="Niveles del río Paraguay en 10 estaciones, estado oficial y comparación con las grandes crecidas.">
 <meta property="og:url" content="https://rio-paraguay.github.io/">
 <meta name="theme-color" content="#0b4f8a">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -174,8 +174,7 @@ html, body { overflow-x: hidden; }
     <div class="chips" id="temporadas"></div>
     <div class="chart"><canvas id="grafico" role="img" aria-label="Gráfico de niveles"></canvas></div>
     <p id="estado" role="status" aria-live="polite"></p>
-    <p class="small">Las líneas de puntos son los umbrales de alerta, crítico y desastre de SIAGUAPY (MADES), cuando la estación los tiene.
-      Los días sin dato quedan vacíos; no se completan.</p>
+    <p class="small">La línea de rayas es el máximo histórico de la DMH. Los días sin dato quedan vacíos; no se completan.</p>
   </div>
 
   <div class="card">
@@ -190,8 +189,8 @@ html, body { overflow-x: hidden; }
 </section>
 
 <footer>
-  Datos: Dirección de Meteorología e Hidrología (DMH – DINAC), Armada Nacional, ANNP y
-  <a href="https://siaguapy.mades.gov.py/alertas-hidrologicas" target="_blank" rel="noopener">SIAGUAPY (MADES)</a>.
+  Niveles y estados: Dirección de Meteorología e Hidrología (DMH – DINAC), con la Armada Nacional y la ANNP.
+  Serie de los últimos años: <a href="https://siaguapy.mades.gov.py/" target="_blank" rel="noopener">SIAGUAPY (MADES)</a>, que publica los mismos datos de la DMH.
   Se revisan solos cada hora y se guardan apenas la DMH publica el dato del día.<br>
   Esto es un visor informativo; para avisos oficiales seguí a la DMH y a la SEN.<br>
   Datos y código de uso libre citando la fuente (CC BY 4.0).
@@ -206,7 +205,9 @@ const ESTADOS = {
   'advertencia':    { t: 'Advertencia',    c: '#f57c00', o: 2 },
   'vigilancia':     { t: 'Vigilancia',     c: '#f9a825', o: 3 },
   'normal':         { t: 'Normal',         c: '#2e7d32', o: 4 },
-  'sin clasificar': { t: 'Sin clasificar', c: '#90a4ae', o: 5 }
+  // El texto del reporte DMH nombra solo desastre y crítico: el resto está por debajo.
+  'bajo critico':   { t: 'Bajo crítico',   c: '#78909c', o: 5 },
+  'sin dato':       { t: 'Sin dato',       c: '#b0bec5', o: 6 }
 };
 const PALETA = ['#008fd3', '#e58a22', '#6755b8', '#2a9d8f', '#d62f7f', '#8d6e63', '#5c6bc0', '#43a047', '#9e9d24', '#ad1457'];
 const MESES = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
@@ -214,7 +215,7 @@ const el = id => document.getElementById(id);
 const m2 = v => v == null ? '—' : v.toFixed(2).replace('.', ',') + ' m';
 const fecha = v => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); return m ? `${m[3]}/${m[2]}/${m[1]}` : (v || ''); };
 const cm = v => v == null ? '—' : (v > 0 ? '▲ +' : v < 0 ? '▼ ' : '') + v + ' cm';
-const est = s => ESTADOS[s] || ESTADOS['sin clasificar'];
+const est = s => ESTADOS[s] || ESTADOS['sin dato'];
 
 let META = null, mapa = null, grafico = null;
 const series = {};
@@ -282,11 +283,14 @@ function mostrarResumen() {
   const E = META.estaciones;
   const cuenta = {};
   E.forEach(e => { cuenta[e.estado] = (cuenta[e.estado] || 0) + 1; });
-  el('conteo').innerHTML = Object.entries(ESTADOS).filter(([k]) => k !== 'sin clasificar' || cuenta[k])
+  el('conteo').innerHTML = Object.entries(ESTADOS).filter(([k, v]) => v.o < 5 || cuenta[k])
     .map(([k, v]) => `<div class="cuenta" style="border-color:${v.c}"><b style="background:${v.c}">${cuenta[k] || 0}</b>${v.t}</div>`).join('');
   const rep = META.reporte_dmh;
   el('fuenteEstado').innerHTML = rep
-    ? `Según el <a href="${rep.url}" target="_blank" rel="noopener">reporte de la DMH del ${fecha(rep.fecha)}</a>, que clasifica por percentiles históricos de cada estación. "Sin clasificar": la estación no figura en el texto del reporte.`
+    ? `Según el <a href="${rep.url}" target="_blank" rel="noopener">reporte de la DMH del ${fecha(rep.fecha)}</a>. ` +
+      `La DMH clasifica con percentiles (P) históricos de cada estación: Desastre más de P99, Crítico más de P95, ` +
+      `Advertencia más de P90, Vigilancia más de P85.` +
+      (cuenta['bajo critico'] ? ` "Bajo crítico": no figura en el texto del reporte, que solo nombra desastre y crítico.` : '')
     : 'No se pudo leer el reporte de la DMH.';
 
   const tope = Math.max(...E.map(e => Math.max(e.max_m || 0, e.nivel || 0))) * 1.04;
@@ -350,11 +354,10 @@ async function mostrarEstacion(e) {
   el('sNota').hidden = !notas.length;
   el('sNota').innerHTML = notas.join(' ');
 
-  const u = e.umbrales || {};
   el('ficha').innerHTML = [
     ['Estación', e.nombre], ['Río', 'Paraguay'],
     ['Código DMH', e.codigo_dmh || '—'],
-    ['Umbrales SIAGUAPY (MADES)', u.alerta != null ? `Alerta ${m2(u.alerta)} · Crítico ${m2(u.critico)} · Desastre ${m2(u.desastre)}` : 'Esta estación no tiene umbrales cargados'],
+    ['Clasificación', 'DMH, por percentiles históricos de la estación'],
     ['Mínimo histórico (DMH)', e.min_m != null ? `${m2(e.min_m)} — ${fecha(e.min_fecha)}` : '—'],
     ['Datos en este visor', `${e.dias} días, desde ${fecha(e.desde)}`],
     ['Unidad', 'Metros (m), respecto al cero de la escala'],
@@ -425,10 +428,6 @@ function dibujar(e, filas) {
   });
   const linea = (label, v, color, dash) => ({ label, data: new Array(366).fill(v), borderColor: color, backgroundColor: color,
     borderWidth: 1.5, borderDash: dash, pointRadius: 0, pointHoverRadius: 0, fill: false, umbral: true });
-  const u = e.umbrales || {};
-  if (u.alerta != null) datasets.push(linea('Alerta (MADES)', u.alerta, '#f9a825', [3, 4]));
-  if (u.critico != null) datasets.push(linea('Crítico (MADES)', u.critico, '#f57c00', [3, 4]));
-  if (u.desastre != null) datasets.push(linea('Desastre (MADES)', u.desastre, '#b71c1c', [3, 4]));
   if (e.max_m != null) datasets.push(linea(`Máximo DMH ${m2(e.max_m)} (${(e.max_fecha || '').slice(0, 4)})`, e.max_m, '#17304b', [8, 5]));
 
   if (grafico) grafico.destroy();

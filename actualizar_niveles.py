@@ -42,14 +42,11 @@ ESTACIONES = [
     {"id": 4, "slug": "isla-margarita", "nombre": "Isla Margarita", "dmh": "Isla Margarita"},
     {"id": 7, "slug": "vallemi", "nombre": "Vallemí", "dmh": "Vallemi"},
     {"id": 8, "slug": "concepcion", "nombre": "Concepción", "dmh": "Concepción"},
-    {"id": 10, "slug": "puerto-antequera", "nombre": "Puerto Antequera", "dmh": "Puerto Antequera"},
     {"id": 9, "slug": "rosario", "nombre": "Rosario", "dmh": "Rosario"},
     {"id": 12, "slug": "asuncion", "nombre": "Asunción", "dmh": "Asunción"},
-    {"id": 13, "slug": "ita-enramada", "nombre": "Itá Enramada", "dmh": "Ita Enramada"},
     {"id": 11, "slug": "villeta", "nombre": "Villeta", "dmh": "Villeta"},
     {"id": 15, "slug": "alberdi", "nombre": "Alberdi", "dmh": "Alberdi"},
     {"id": 16, "slug": "pilar", "nombre": "Pilar", "dmh": "Pilar"},
-    {"id": 14, "slug": "humaita", "nombre": "Humaitá", "dmh": "Humaitá"},
 ]
 
 # Marcas que no estan en la DMH, sacadas de noticias (con su fuente).
@@ -294,20 +291,22 @@ def main():
             "ultima_fecha": ult, "nivel": nivel,
             "cambio_dia_cm": round((nivel - datos[prev[-1]]) * 100) if prev else None,
             "cambio_7d_cm": round((nivel - datos[f7[-1]]) * 100) if f7 else None,
-            "estado_mades": estado(nivel, meta.get("umbrales")),
             "desde": fechas[0], "dias": len(fechas),
         })
-        # Estado oficial: el del ultimo reporte de la DMH. Si la estacion no
-        # figura en el reporte, se deja el que tenia (si es del mismo dia) o
-        # "sin clasificar".
+        # Estado oficial: solo el del ultimo reporte de la DMH.
+        # El texto del reporte nombra solo las estaciones en desastre y en
+        # critico. Si una estacion no figura, se sabe que esta por debajo de
+        # critico ("bajo critico"), salvo que se haya cargado su estado exacto
+        # (advertencia, vigilancia o normal) en data/estados_manual.json.
         clave = sin_tildes(est["dmh"])
-        if reporte and clave in reporte["estados"]:
-            meta["estado"] = reporte["estados"][clave]
+        if reporte:
+            meta["estado"] = reporte["estados"].get(clave, "bajo critico")
             meta["estado_fecha"] = reporte["fecha"]
             meta["estado_fuente"] = reporte["url"]
-        elif meta.get("estado_fecha") != (reporte or {}).get("fecha"):
-            meta["estado"] = "sin clasificar"
-            meta.pop("estado_fecha", None)
+        elif not meta.get("estado"):
+            meta["estado"] = "sin dato"
+        meta.pop("estado_mades", None)
+        meta.pop("umbrales", None)
         meta.update(NOTAS.get(slug, {}))
         salida.append(meta)
         print(f"{est['nombre']:<17} {nivel:5.2f} m  {meta['estado']:<14} "
