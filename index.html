@@ -290,7 +290,9 @@ function mostrarResumen() {
     ? `Según el <a href="${rep.url}" target="_blank" rel="noopener">reporte de la DMH del ${fecha(rep.fecha)}</a>. ` +
       `La DMH clasifica con percentiles (P) históricos de cada estación: Desastre más de P99, Crítico más de P95, ` +
       `Advertencia más de P90, Vigilancia más de P85.` +
-      (cuenta['bajo critico'] ? ` "Bajo crítico": no figura en el texto del reporte, que solo nombra desastre y crítico.` : '')
+      (cuenta['bajo critico'] ? ` "Bajo crítico": no figura en el texto del reporte, que solo nombra desastre y crítico.` : '') +
+      (E.some(e => e.estimado) ? ` <b>*</b> ${E.filter(e => e.estimado).map(e => e.nombre).join(', ')}: la DMH no las incluye en su reporte. ` +
+        `Su estado se estima con la misma regla: a 25 cm o menos de su máximo histórico ya está por encima del percentil 99 (desastre).` : '')
     : 'No se pudo leer el reporte de la DMH.';
 
   const tope = Math.max(...E.map(e => Math.max(e.max_m || 0, e.nivel || 0))) * 1.04;
@@ -306,7 +308,7 @@ function mostrarResumen() {
       (e.max_m ? `<i style="left:${100 * e.max_m / tope}%" title="Máximo ${m2(e.max_m)} (${fecha(e.max_fecha)})"></i>` : '') + `</div>` +
       `<div class="nivel" style="color:${s.c}">${m2(e.nivel)}</div>` +
       `<div class="cambio ${e.cambio_dia_cm > 0 ? 'sube' : e.cambio_dia_cm < 0 ? 'baja' : ''}">${cm(e.cambio_dia_cm)}</div>` +
-      `<div class="badge" style="background:${s.c}">${s.t}</div>`;
+      `<div class="badge" style="background:${s.c}" title="${e.estimado ? 'Estimado: la DMH no incluye esta estación en su reporte' : 'Reporte DMH'}">${s.t}${e.estimado ? ' *' : ''}</div>`;
     d.onclick = () => ir(e.slug);
     el('ranking').appendChild(d);
   });
@@ -338,7 +340,10 @@ async function mostrarEstacion(e) {
   el('sFecha').textContent = fecha(e.ultima_fecha);
   el('sEstado').textContent = s.t;
   el('sEstado').style.color = s.c;
-  el('sEstadoFecha').textContent = e.estado_fecha ? 'Reporte del ' + fecha(e.estado_fecha) : 'No figura en el reporte de hoy';
+  el('sEstado').textContent = s.t + (e.estimado ? ' *' : '');
+  el('sEstadoFecha').textContent = e.estimado
+    ? 'Estimado: la DMH no la incluye en su reporte'
+    : (e.estado_fecha ? 'Reporte del ' + fecha(e.estado_fecha) : '');
   el('sDia').textContent = cm(e.cambio_dia_cm);
   el('sDia').className = e.cambio_dia_cm > 0 ? 'sube' : e.cambio_dia_cm < 0 ? 'baja' : '';
   el('s7').textContent = cm(e.cambio_7d_cm);

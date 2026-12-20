@@ -42,11 +42,14 @@ ESTACIONES = [
     {"id": 4, "slug": "isla-margarita", "nombre": "Isla Margarita", "dmh": "Isla Margarita"},
     {"id": 7, "slug": "vallemi", "nombre": "Vallemí", "dmh": "Vallemi"},
     {"id": 8, "slug": "concepcion", "nombre": "Concepción", "dmh": "Concepción"},
+    {"id": 10, "slug": "puerto-antequera", "nombre": "Puerto Antequera", "dmh": "Puerto Antequera", "fuera_reporte": True},
     {"id": 9, "slug": "rosario", "nombre": "Rosario", "dmh": "Rosario"},
     {"id": 12, "slug": "asuncion", "nombre": "Asunción", "dmh": "Asunción"},
+    {"id": 13, "slug": "ita-enramada", "nombre": "Itá Enramada", "dmh": "Ita Enramada", "fuera_reporte": True},
     {"id": 11, "slug": "villeta", "nombre": "Villeta", "dmh": "Villeta"},
     {"id": 15, "slug": "alberdi", "nombre": "Alberdi", "dmh": "Alberdi"},
     {"id": 16, "slug": "pilar", "nombre": "Pilar", "dmh": "Pilar"},
+    {"id": 14, "slug": "humaita", "nombre": "Humaitá", "dmh": "Humaitá", "fuera_reporte": True},
 ]
 
 # Marcas que no estan en la DMH, sacadas de noticias (con su fuente).
@@ -299,12 +302,23 @@ def main():
         # critico ("bajo critico"), salvo que se haya cargado su estado exacto
         # (advertencia, vigilancia o normal) en data/estados_manual.json.
         clave = sin_tildes(est["dmh"])
-        if reporte:
-            meta["estado"] = reporte["estados"].get(clave, "bajo critico")
-            meta["estado_fecha"] = reporte["fecha"]
-            meta["estado_fuente"] = reporte["url"]
+        meta["estimado"] = False
+        if reporte and clave in reporte["estados"]:
+            meta["estado"] = reporte["estados"][clave]
+        elif est.get("fuera_reporte"):
+            # La DMH no incluye esta estacion en su reporte. Se estima con su
+            # misma regla: Desastre es estar por encima del percentil 99, y un
+            # nivel a 25 cm o menos del maximo historico ya esta en ese 1 % mas alto.
+            meta["estimado"] = True
+            meta["estado"] = ("desastre" if meta.get("max_m") is not None
+                              and nivel >= meta["max_m"] - 0.25 else "bajo critico")
+        elif reporte:
+            meta["estado"] = "bajo critico"
         elif not meta.get("estado"):
             meta["estado"] = "sin dato"
+        if reporte:
+            meta["estado_fecha"] = reporte["fecha"]
+            meta["estado_fuente"] = reporte["url"]
         meta.pop("estado_mades", None)
         meta.pop("umbrales", None)
         meta.update(NOTAS.get(slug, {}))

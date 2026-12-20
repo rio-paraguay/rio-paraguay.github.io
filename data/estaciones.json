@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-20 19:45",
+ "actualizado": "2026-12-20 19:46",
  "reporte_dmh": {
   "url": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-actualizacion-20-12-2026/",
   "fecha": "2026-12-20"
@@ -33,7 +33,8 @@
    "lat": -20.227,
    "lon": -58.3,
    "estado_fecha": "2026-12-20",
-   "estado_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-actualizacion-20-12-2026/"
+   "estado_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-actualizacion-20-12-2026/",
+   "estimado": false
   },
   {
    "id": 5,
@@ -56,7 +57,8 @@
    "lat": -21.0375,
    "lon": -57.87083333,
    "estado_fecha": "2026-12-20",
-   "estado_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-actualizacion-20-12-2026/"
+   "estado_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-actualizacion-20-12-2026/",
+   "estimado": false
   },
   {
    "id": 4,
@@ -79,7 +81,8 @@
    "estado_fecha": "2026-12-20",
    "estado_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-actualizacion-20-12-2026/",
    "lat": -21.6246151,
-   "lon": -57.9727067
+   "lon": -57.9727067,
+   "estimado": false
   },
   {
    "id": 7,
@@ -102,7 +105,8 @@
    "estado_fecha": "2026-12-20",
    "estado_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-actualizacion-20-12-2026/",
    "lat": -22.1346626,
-   "lon": -58.046136
+   "lon": -58.046136,
+   "estimado": false
   },
   {
    "id": 8,
@@ -129,7 +133,32 @@
    "estado_fecha": "2026-12-20",
    "estado_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-actualizacion-20-12-2026/",
    "lat": -23.44,
-   "lon": -57.43
+   "lon": -57.43,
+   "estimado": false
+  },
+  {
+   "id": 10,
+   "slug": "puerto-antequera",
+   "nombre": "Puerto Antequera",
+   "siaguapy": "https://siaguapy.mades.gov.py/historico-datos/10/puerto-antequera",
+   "lat": -24.1,
+   "lon": -57.17,
+   "codigo_dmh": "2000086184",
+   "dmh": "https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086184",
+   "max_m": 8.45,
+   "max_fecha": "2026-12-20",
+   "min_m": -0.49,
+   "min_fecha": "2024-10-31",
+   "ultima_fecha": "2026-12-20",
+   "nivel": 8.45,
+   "cambio_dia_cm": 24,
+   "cambio_7d_cm": 147,
+   "desde": "2021-12-20",
+   "dias": 1749,
+   "estimado": true,
+   "estado": "desastre",
+   "estado_fecha": "2026-12-20",
+   "estado_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-actualizacion-20-12-2026/"
   },
   {
    "id": 9,
@@ -152,7 +181,8 @@
    "estado_fecha": "2026-12-20",
    "estado_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-actualizacion-20-12-2026/",
    "lat": -24.427809,
-   "lon": -57.165856
+   "lon": -57.165856,
+   "estimado": false
   },
   {
    "id": 12,
@@ -177,7 +207,32 @@
    "estado_fecha": "2026-12-20",
    "estado_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-actualizacion-20-12-2026/",
    "lat": -25.235,
-   "lon": -57.514
+   "lon": -57.514,
+   "estimado": false
+  },
+  {
+   "id": 13,
+   "slug": "ita-enramada",
+   "nombre": "Itá Enramada",
+   "siaguapy": "https://siaguapy.mades.gov.py/historico-datos/13/ita-enramada",
+   "lat": -25.356111,
+   "lon": -57.64,
+   "codigo_dmh": "2000086219",
+   "dmh": "https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086219",
+   "max_m": 8.47,
+   "max_fecha": "2026-12-20",
+   "min_m": -1.04,
+   "min_fecha": "2024-11-01",
+   "ultima_fecha": "2026-12-20",
+   "nivel": 8.47,
+   "cambio_dia_cm": 18,
+   "cambio_7d_cm": 151,
+   "desde": "2021-12-20",
+   "dias": 1826,
+   "estimado": true,
+   "estado": "desastre",
+   "estado_fecha": "2026-12-20",
+   "estado_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-actualizacion-20-12-2026/"
   },
   {
    "id": 11,
@@ -200,7 +255,8 @@
    "estado_fecha": "2026-12-20",
    "estado_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-actualizacion-20-12-2026/",
    "lat": -25.506747,
-   "lon": -57.575242
+   "lon": -57.575242,
+   "estimado": false
   },
   {
    "id": 15,
@@ -223,7 +279,8 @@
    "estado_fecha": "2026-12-20",
    "estado_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-actualizacion-20-12-2026/",
    "lat": -26.1667,
-   "lon": -58.15
+   "lon": -58.15,
+   "estimado": false
   },
   {
    "id": 16,
@@ -246,7 +303,32 @@
    "estado_fecha": "2026-12-20",
    "estado_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-actualizacion-20-12-2026/",
    "lat": -26.881,
-   "lon": -58.318
+   "lon": -58.318,
+   "estimado": false
+  },
+  {
+   "id": 14,
+   "slug": "humaita",
+   "nombre": "Humaitá",
+   "siaguapy": "https://siaguapy.mades.gov.py/historico-datos/14/humaita",
+   "lat": -27.07,
+   "lon": -58.50222,
+   "codigo_dmh": "2000086252",
+   "dmh": "https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086252",
+   "max_m": 7.74,
+   "max_fecha": "2019-06-07",
+   "min_m": -0.25,
+   "min_fecha": "2021-10-02",
+   "ultima_fecha": "2026-12-20",
+   "nivel": 7.55,
+   "cambio_dia_cm": 30,
+   "cambio_7d_cm": 150,
+   "desde": "2021-12-20",
+   "dias": 1822,
+   "estimado": true,
+   "estado": "desastre",
+   "estado_fecha": "2026-12-20",
+   "estado_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-actualizacion-20-12-2026/"
   }
  ]
 }
