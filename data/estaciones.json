@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-20 19:46",
+ "actualizado": "2026-12-20 19:56",
  "reporte_dmh": {
   "url": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-actualizacion-20-12-2026/",
   "fecha": "2026-12-20"
@@ -209,30 +209,6 @@
    "lat": -25.235,
    "lon": -57.514,
    "estimado": false
-  },
-  {
-   "id": 13,
-   "slug": "ita-enramada",
-   "nombre": "Itá Enramada",
-   "siaguapy": "https://siaguapy.mades.gov.py/historico-datos/13/ita-enramada",
-   "lat": -25.356111,
-   "lon": -57.64,
-   "codigo_dmh": "2000086219",
-   "dmh": "https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086219",
-   "max_m": 8.47,
-   "max_fecha": "2026-12-20",
-   "min_m": -1.04,
-   "min_fecha": "2024-11-01",
-   "ultima_fecha": "2026-12-20",
-   "nivel": 8.47,
-   "cambio_dia_cm": 18,
-   "cambio_7d_cm": 151,
-   "desde": "2021-12-20",
-   "dias": 1826,
-   "estimado": true,
-   "estado": "desastre",
-   "estado_fecha": "2026-12-20",
-   "estado_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-actualizacion-20-12-2026/"
   },
   {
    "id": 11,

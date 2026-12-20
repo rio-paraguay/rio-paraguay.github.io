@@ -45,7 +45,6 @@ ESTACIONES = [
     {"id": 10, "slug": "puerto-antequera", "nombre": "Puerto Antequera", "dmh": "Puerto Antequera", "fuera_reporte": True},
     {"id": 9, "slug": "rosario", "nombre": "Rosario", "dmh": "Rosario"},
     {"id": 12, "slug": "asuncion", "nombre": "Asunción", "dmh": "Asunción"},
-    {"id": 13, "slug": "ita-enramada", "nombre": "Itá Enramada", "dmh": "Ita Enramada", "fuera_reporte": True},
     {"id": 11, "slug": "villeta", "nombre": "Villeta", "dmh": "Villeta"},
     {"id": 15, "slug": "alberdi", "nombre": "Alberdi", "dmh": "Alberdi"},
     {"id": 16, "slug": "pilar", "nombre": "Pilar", "dmh": "Pilar"},
@@ -245,8 +244,11 @@ def main():
                 print(f"{est['nombre']}: coordenadas ERROR {e}")
 
         # 1) SIAGUAPY: 5 anos + umbrales (opcional: la DMH alcanza para el dia a dia)
+        # Solo hace falta si faltan dias que la DMH ya no muestra (mas de 14).
+        hace14 = (datetime.now(PY) - timedelta(days=14)).strftime("%Y-%m-%d")
+        necesita = not datos or max(datos) < hace14
         try:
-            if not siagua_ok:
+            if not siagua_ok or not necesita:
                 raise RuntimeError("salteado")
             j = json.loads(leer(SIAGUA.format(id=est["id"]), intentos=1, espera=25))
             for ms, v in j.get("series_data", []):
@@ -254,10 +256,10 @@ def main():
                     continue
                 d = datetime.fromtimestamp(ms / 1000, tz=timezone.utc).strftime("%Y-%m-%d")
                 datos[d] = float(v)
-            meta["umbrales"] = {"alerta": j.get("alert"), "critico": j.get("critical"),
-                                "desastre": j.get("disaster")}
         except Exception as e:
-            if siagua_ok:
+            if str(e) == "salteado":
+                pass
+            elif siagua_ok:
                 print(f"{est['nombre']}: SIAGUAPY no responde ({e}); se usa solo la DMH")
             siagua_ok = False
 
