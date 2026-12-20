@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-20 19:56",
+ "actualizado": "2026-12-20 20:05",
  "reporte_dmh": {
   "url": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-actualizacion-20-12-2026/",
   "fecha": "2026-12-20"
@@ -51,7 +51,7 @@
    "nivel": 6.72,
    "cambio_dia_cm": 12,
    "cambio_7d_cm": 68,
-   "estado": "advertencia",
+   "estado": "vigilancia",
    "desde": "2021-12-20",
    "dias": 1794,
    "lat": -21.0375,
