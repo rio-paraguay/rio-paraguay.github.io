@@ -56,7 +56,23 @@ NOTAS = {
     "concepcion": {
         "record_anterior_m": 8.66, "record_anterior_fecha": "1992",
         "nota": "En diciembre de 2026 superó la marca de 8,66 m de 1992 y el agua pasó el muro de defensa.",
-        "fuente_nota": "EFE, 20/12/2026",
+        "fuente_nota": "EFE, 20/12/2026; DMH, 21/12/2026",
+    },
+    # Records anteriores segun la DMH ("Puertos que superaron su maximo historico", 21/12/2026).
+    "puerto-antequera": {
+        "record_anterior_m": 6.02, "record_anterior_fecha": "17/03/2023",
+        "nota": "Serie desde 2019. En diciembre de 2026 superó su máximo anterior.",
+        "fuente_nota": "DMH, 21/12/2026",
+    },
+    "rosario": {
+        "record_anterior_m": 8.03, "record_anterior_fecha": "03/06/1983",
+        "nota": "Serie desde 1932. En diciembre de 2026 superó su máximo anterior.",
+        "fuente_nota": "DMH, 21/12/2026",
+    },
+    "humaita": {
+        "record_anterior_m": 7.74, "record_anterior_fecha": "07/06/2019",
+        "nota": "Serie desde 2019. En diciembre de 2026 superó su máximo anterior.",
+        "fuente_nota": "DMH, 21/12/2026",
     },
     "asuncion": {
         "nota": "La gran crecida de referencia es la de 1983 (9,01 m).",
