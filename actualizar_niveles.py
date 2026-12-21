@@ -235,6 +235,10 @@ def main():
         if manual.get("fecha") == reporte["fecha"]:
             for k, v in manual.get("estados", {}).items():
                 reporte["estados"].setdefault(sin_tildes(k), v)
+        elif (manual.get("fecha") or "") > (reporte["fecha"] or ""):
+            # La imagen es mas nueva que el texto publicado: manda la imagen.
+            reporte = {"url": reporte["url"], "fecha": manual["fecha"],
+                       "estados": {sin_tildes(k): v for k, v in manual.get("estados", {}).items()}}
     if reporte:
         print("Reporte DMH", reporte["fecha"], "->", reporte["estados"])
 

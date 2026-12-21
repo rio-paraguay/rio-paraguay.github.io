@@ -2,6 +2,14 @@
  "fecha": "2026-12-21",
  "fuente": "Imagen del reporte DMH 'Crecida del río Paraguay' del 21/12/2026",
  "estados": {
+  "concepcion": "desastre",
+  "rosario": "desastre",
+  "asuncion": "desastre",
+  "pilar": "desastre",
+  "villeta": "desastre",
+  "vallemi": "desastre",
+  "isla margarita": "desastre",
+  "alberdi": "critico",
   "fuerte olimpo": "advertencia",
   "bahia negra": "normal"
  }
