@@ -157,25 +157,41 @@ def reporte_dmh():
     for u in re.findall(r'href="(https://www\.meteorologia\.gov\.py/\d{4}/\d{2}/[^"]*niveles-del-rio-paraguay[^"]*)"', portada):
         if u not in links:
             links.append(u)
-    for u in links[:4]:
-        t = leer(u)
+    # Se leen varios posts y se queda el de fecha mas nueva (la portada no
+    # siempre los ordena). Acepta los dos formatos que usa la DMH:
+    #   "Desastre: Concepcion (9,04 m), Rosario (8,75 m)"
+    #   "Nivel de desastre: Concepcion (9,50 m), ... y Vallemi (7,84 m)"
+    #   "Nivel normal: Bahia Negra."
+    mejor = None
+    for u in links[:6]:
+        try:
+            t = leer(u, intentos=2)
+        except Exception as e:
+            print("   post DMH no responde:", u, e)
+            continue
         i = t.find("entry-content")
         if i < 0:
             continue
         texto = html.unescape(re.sub(r"<[^>]+>", "\n", t[i:i + 8000]))
-        fecha = re.search(r"\((\d{2})/(\d{2})/(\d{4})\)", texto)
+        fecha = re.search(r"(\d{2})/(\d{2})/(\d{4})", texto)
         estados = {}
         for linea in texto.split("\n"):
-            m = re.search(r"(Desastre|Cr[ií]tico|Advertencia|Vigilancia|Normal)\s*:\s*(.+)", linea, flags=re.I)
+            m = re.search(r"(?:Nivel\s+(?:de\s+)?)?(Desastre|Cr[ií]tico|Advertencia|Vigilancia|Normal)\s*:\s*(.+)",
+                          linea, flags=re.I)
             if not m:
                 continue
             est = ESTADOS_DMH[sin_tildes(m.group(1))]
-            for nombre in re.findall(r"([A-ZÁÉÍÓÚÑ][\wÁÉÍÓÚÑáéíóúñ ]+?)\s*\(", m.group(2)):
-                estados[sin_tildes(nombre.strip())] = est
-        if estados:
-            return {"url": u, "fecha": f"{fecha.group(3)}-{fecha.group(2)}-{fecha.group(1)}" if fecha else None,
-                    "estados": estados}
-    return None
+            resto = re.sub(r"\([^)]*\)", "", m.group(2))          # saca "(9,50 m)"
+            for nombre in re.split(r",|\s+y\s+", resto):
+                nombre = re.sub(r"\s+", " ", nombre).strip(" .;:")
+                if nombre and re.match(r"[A-ZÁÉÍÓÚÑ]", nombre):
+                    estados[sin_tildes(nombre)] = est
+        if not estados:
+            continue
+        f = f"{fecha.group(3)}-{fecha.group(2)}-{fecha.group(1)}" if fecha else ""
+        if mejor is None or f > (mejor["fecha"] or ""):
+            mejor = {"url": u, "fecha": f or None, "estados": estados}
+    return mejor
 
 
 def leer_csv(ruta):
