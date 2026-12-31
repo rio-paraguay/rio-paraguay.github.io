@@ -1,8 +1,8 @@
 {
- "actualizado": "2026-12-31 08:47",
+ "actualizado": "2026-12-31 10:00",
  "reporte_dmh": {
-  "url": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-5/",
-  "fecha": "2026-12-30"
+  "url": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-6/",
+  "fecha": "2026-12-31"
  },
  "fuentes": [
   "SIAGUAPY (MADES)",
@@ -32,8 +32,8 @@
    "dias": 1268,
    "lat": -20.227,
    "lon": -58.3,
-   "estado_fecha": "2026-12-30",
-   "estado_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-5/",
+   "estado_fecha": "2026-12-31",
+   "estado_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-6/",
    "estimado": false
   },
   {
@@ -56,8 +56,8 @@
    "dias": 1805,
    "lat": -21.0375,
    "lon": -57.87083333,
-   "estado_fecha": "2026-12-30",
-   "estado_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-5/",
+   "estado_fecha": "2026-12-31",
+   "estado_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-6/",
    "estimado": false
   },
   {
@@ -78,8 +78,8 @@
    "estado": "critico",
    "desde": "2021-12-20",
    "dias": 1837,
-   "estado_fecha": "2026-12-30",
-   "estado_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-5/",
+   "estado_fecha": "2026-12-31",
+   "estado_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-6/",
    "lat": -21.6246151,
    "lon": -57.9727067,
    "estimado": false
@@ -102,8 +102,8 @@
    "estado": "critico",
    "desde": "2021-12-20",
    "dias": 1827,
-   "estado_fecha": "2026-12-30",
-   "estado_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-5/",
+   "estado_fecha": "2026-12-31",
+   "estado_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-6/",
    "lat": -22.1346626,
    "lon": -58.046136,
    "estimado": false
@@ -130,8 +130,8 @@
    "record_anterior_fecha": "1992",
    "nota": "En diciembre de 2026 superó la marca de 8,66 m de 1992 y el agua pasó el muro de defensa.",
    "fuente_nota": "EFE, 20/12/2026; DMH, 21/12/2026",
-   "estado_fecha": "2026-12-30",
-   "estado_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-5/",
+   "estado_fecha": "2026-12-31",
+   "estado_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-6/",
    "lat": -23.44,
    "lon": -57.43,
    "estimado": false
@@ -157,8 +157,8 @@
    "dias": 1760,
    "estimado": true,
    "estado": "desastre",
-   "estado_fecha": "2026-12-30",
-   "estado_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-5/",
+   "estado_fecha": "2026-12-31",
+   "estado_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-6/",
    "record_anterior_m": 6.02,
    "record_anterior_fecha": "17/03/2023",
    "nota": "Serie desde 2019. En diciembre de 2026 superó su máximo anterior.",
@@ -182,8 +182,8 @@
    "estado": "desastre",
    "desde": "2021-12-20",
    "dias": 1834,
-   "estado_fecha": "2026-12-30",
-   "estado_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-5/",
+   "estado_fecha": "2026-12-31",
+   "estado_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-6/",
    "lat": -24.427809,
    "lon": -57.165856,
    "estimado": false,
@@ -212,8 +212,8 @@
    "dias": 2568,
    "nota": "La gran crecida de referencia es la de 1983 (9,01 m).",
    "fuente_nota": "DMH",
-   "estado_fecha": "2026-12-30",
-   "estado_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-5/",
+   "estado_fecha": "2026-12-31",
+   "estado_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-6/",
    "lat": -25.235,
    "lon": -57.514,
    "estimado": false
@@ -236,8 +236,8 @@
    "estado": "desastre",
    "desde": "2021-12-20",
    "dias": 1837,
-   "estado_fecha": "2026-12-30",
-   "estado_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-5/",
+   "estado_fecha": "2026-12-31",
+   "estado_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-6/",
    "lat": -25.506747,
    "lon": -57.575242,
    "estimado": false
@@ -260,8 +260,8 @@
    "estado": "desastre",
    "desde": "2021-12-20",
    "dias": 1822,
-   "estado_fecha": "2026-12-30",
-   "estado_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-5/",
+   "estado_fecha": "2026-12-31",
+   "estado_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-6/",
    "lat": -26.1667,
    "lon": -58.15,
    "estimado": false
@@ -284,8 +284,8 @@
    "estado": "desastre",
    "desde": "1982-08-01",
    "dias": 2570,
-   "estado_fecha": "2026-12-30",
-   "estado_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-5/",
+   "estado_fecha": "2026-12-31",
+   "estado_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-6/",
    "lat": -26.881,
    "lon": -58.318,
    "estimado": false
@@ -311,8 +311,8 @@
    "dias": 1833,
    "estimado": true,
    "estado": "desastre",
-   "estado_fecha": "2026-12-30",
-   "estado_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-5/",
+   "estado_fecha": "2026-12-31",
+   "estado_fuente": "https://www.meteorologia.gov.py/2026/12/%f0%9f%8c%8a-niveles-del-rio-paraguay-6/",
    "record_anterior_m": 7.74,
    "record_anterior_fecha": "07/06/2019",
    "nota": "Serie desde 2019. En diciembre de 2026 superó su máximo anterior.",
